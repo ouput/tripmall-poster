@@ -277,6 +277,31 @@ button.gr{background:#5a8}
 .open-list-page.s34 .ol-name{font-size:11.5px}
 .open-list-page.s34 .ol-spec,.open-list-page.s34 .ol-note{font-size:10px}
 
+
+/* ===== \u9152\u5E97\u7528\u54C1\u914D\u7F6E\u8868\uFF08\u7ECF\u6D4E\u578B\uFF09 ===== */
+.eco-table-pages .eco-matrix{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:8px;font-family:"Microsoft YaHei",sans-serif}
+.eco-table-pages .eco-matrix col:first-child{width:12%}
+.eco-table-pages .eco-matrix col:not(:first-child){width:12.5714%}
+.eco-table-pages .eco-matrix td{border:1px solid #888;padding:3px 4px;vertical-align:middle;word-break:break-all;height:42px;font-size:11px;line-height:1.25;color:#222}
+.eco-table-pages .eco-section td{background:var(--th-bg);color:var(--th-fg);border-color:var(--thbd);text-align:center;font-size:19px;font-weight:800;letter-spacing:2px;height:34px;padding:2px}
+.eco-table-pages .eco-l2{background:#f1f1f1;text-align:center;font-size:12px!important;font-weight:700}
+.eco-table-pages .eco-item{background:#fff}
+
+.eco-table-pages .eco-product-name{font-size:12px;line-height:1.25;text-align:center}
+.eco-table-pages .eco-price{display:block;text-align:center;color:#8b5b16;font-size:10px;font-weight:700;margin-top:3px}
+.eco-table-pages .eco-empty{background:#fff}
+.eco-table-page .ltitle{font-size:42px;letter-spacing:1px;padding-top:10px}
+.eco-table-page .lsub{font-size:12px;margin-top:5px}
+.eco-table-page .lfoot{font-size:9.5px}
+.eco-table-page.s34 .ltitle{font-size:36px;letter-spacing:1px;padding-top:8px}
+.eco-table-page.s34 .lsub{font-size:10.5px}
+.eco-table-page.s34 .eco-matrix td{font-size:10px;padding:2px 3px}
+.eco-table-page.s34 .eco-section td{font-size:16px;height:30px}
+.eco-table-page.s34 .eco-l2{font-size:10.5px!important}
+
+.eco-table-page.s34 .eco-product-name{font-size:10.5px}
+.eco-table-page.s34 .eco-price{font-size:8.5px}
+
 </style>
 </head>
 <body>
@@ -286,7 +311,7 @@ button.gr{background:#5a8}
 <label>海报模板</label>
 <div class="mode"><button class="on" id="tb-white" onclick="setTpl('white')">白底模板</button><button id="tb-red" onclick="setTpl('red')">红色大促</button><button id="tb-gold" onclick="setTpl('gold')">金色推荐</button><button id="tb-table" onclick="setTpl('table')">表格模式</button><button id="tb-list" onclick="setTpl('list')">采购清单</button></div>
 <div class="mode" style="margin-top:6px"><button id="tb-quote" onclick="setTpl('quote')">报价单（双栏比价）</button><button id="tb-quote-detail" onclick="setTpl('quote-detail')">报价单（明细表）</button></div>
-<div class="mode" style="margin-top:6px"><button id="tb-open-list" onclick="setTpl('open-list')">酒店开业配置清单</button></div>
+<div class="mode" style="margin-top:6px"><button id="tb-open-list" onclick="setTpl('open-list')">酒店开业配置清单</button><button id="tb-eco-table" onclick="setTpl('eco-table')">酒店用品配置表（经济型）</button></div>
 <div id="listSize" style="display:none">
   <div id="listTplRow" style="display: none;">
     <label>清单类型</label>
@@ -296,7 +321,7 @@ button.gr{background:#5a8}
   <div class="mode"><button class="on" id="ls-a4" onclick="setListSize('a4')">A4 竖版</button><button id="ls-s34" onclick="setListSize('s34')">小红书 3:4</button></div>
   <label>表格配色</label>
   <div class="mode"><button class="on" id="thm-orig" onclick="setListTheme('orig')">原版</button><button id="thm-blue" onclick="setListTheme('blue')">蓝</button><button id="thm-red" onclick="setListTheme('red')">红</button><button id="thm-green" onclick="setListTheme('green')">绿</button><button id="thm-gold" onclick="setListTheme('gold')">金</button><button id="thm-mono" onclick="setListTheme('mono')">黑白</button></div>
-  <label style="display:flex;align-items:center;gap:6px;font-weight:400;cursor:pointer"><input type="checkbox" id="blankPrice" style="width:auto;margin:0" onchange="setBlankPrice(this.checked)"> 价格留空（社媒版，发布用）</label>
+  <div id="blankPriceRow"><label style="display:flex;align-items:center;gap:6px;font-weight:400;cursor:pointer"><input type="checkbox" id="blankPrice" style="width:auto;margin:0" onchange="setBlankPrice(this.checked)"> 价格留空（社媒版，发布用）</label></div>
 </div>
 <label>版式</label>
 <div class="mode"><button class="on" id="mb-grid" onclick="setMode('grid')">4商品拼版</button><button id="mb-single" onclick="setMode('single')">单商品竖版</button></div>
@@ -402,7 +427,7 @@ async function pollProgress(){
   }
 }
 async function reloadData(){ await loadData(true); await loadMeta(); alert('数据已刷新'); }
-function setTpl(t){tpl=t;['white','red','gold','table','list','quote','quote-detail','open-list'].forEach(function(k){var b=document.getElementById('tb-'+k); if(b) b.classList.toggle('on',t===k);});gen();}
+function setTpl(t){tpl=t;['white','red','gold','table','list','quote','quote-detail','open-list','eco-table'].forEach(function(k){var b=document.getElementById('tb-'+k); if(b) b.classList.toggle('on',t===k);});gen();}
 function setMode(m){mode=m;document.getElementById('mb-grid').classList.toggle('on',m==='grid');document.getElementById('mb-single').classList.toggle('on',m==='single');gen();}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 var UNIT_WORDS=['件','个','只','支','条','套','瓶','包','袋','盒','箱','桶','张','台','把','块','片','组','份','卷','米','公斤','对','副','听','罐','床','捆','扎','双','顶','扇','盏','匹','部','艘','辆','间','位','次','天','平方','平方米','码','磅'];
@@ -468,7 +493,7 @@ function buildEditors(ids){
 async function gen(){
   const ids=document.getElementById('ids').value.trim().split(/\s+/).filter(Boolean);
   const area=document.getElementById('editArea');
-  if(tpl==='open-list'){
+  if(tpl==='open-list'||tpl==='eco-table'){
     if(area) area.innerHTML='';
     idsKey='';
     const box=document.getElementById('cardBox'); box.innerHTML=card([]);
@@ -1594,6 +1619,88 @@ function openListCards(){
   return out+'</div>';
 }
 
+var ECONOMY_TABLE_EXCLUDED=/\u5BC4\u6837|\u6837\u54C1|\u8BD5\u6837|\u8BD5\u7528|\u8BD5\u88C5|\u4E13\u62CD|\u8865\u5DEE|\u8FD0\u8D39|\u90AE\u8D39|\u4E00\u5206|\u54A8\u8BE2|\u6539\u4EF7/;
+function economyTableData(){
+  var tree=detailQuoteTree(), groups=[], stats={selected:0,emptyCategories:0,excludedCategories:0,excludedProducts:0,invalidPriceProducts:0};
+  Object.keys(tree).forEach(function(l1){
+    var rows=[];
+    Object.keys(tree[l1]).forEach(function(l2){
+      var picks=[];
+      Object.keys(tree[l1][l2]).forEach(function(leafKey){
+        var l3=leafKey.slice(0,leafKey.indexOf('\u0002')), best=null;
+        if(ECONOMY_TABLE_EXCLUDED.test(l1+' '+l2+' '+l3)){stats.excludedCategories++;stats.emptyCategories++;return;}
+        (tree[l1][l2][leafKey]||[]).forEach(function(id){
+          var p=DATA[String(id)]; if(!p) return;
+          if(ECONOMY_TABLE_EXCLUDED.test(String(p.name||''))){stats.excludedProducts++;return;}
+          var price=openListPriceNumber(p.price);
+          if(price===null||price<=0){stats.invalidPriceProducts++;return;}
+          if(!best||price<best.price) best={id:String(id),name:String(p.name||('\u5546\u54C1'+id)),price:price,displayPrice:String(p.price),unit:String(p.unit||'')};
+        });
+        if(best){picks.push({category:l3,product:best});stats.selected++;}
+        else stats.emptyCategories++;
+      });
+      for(var i=0;i<picks.length;i+=7) rows.push({type:'products',category:l2,items:picks.slice(i,i+7)});
+    });
+    if(rows.length) groups.push({name:l1,rows:rows});
+  });
+  return {groups:groups,stats:stats};
+}
+function economyTableRowHTML(row){
+  if(row.type==='section') return '<tr class="eco-section"><td colspan="8">'+esc(row.name)+'</td></tr>';
+  var cells='<td class="eco-l2">'+esc(row.category)+'</td>';
+  row.items.forEach(function(item){var price=LIST_BLANK_PRICE?'':'<span class="eco-price">¥'+esc(item.product.displayPrice)+(item.product.unit?' 元/'+esc(item.product.unit):' 元')+'</span>';cells+='<td class="eco-item"><div class="eco-product-name">'+esc(item.product.name)+'</div>'+price+'</td>';});
+  for(var i=row.items.length;i<7;i++) cells+='<td class="eco-empty"></td>';
+  return '<tr class="eco-products">'+cells+'</tr>';
+}
+function economyTablePageHTML(rows,pi,total,stats){
+  var body=rows.map(economyTableRowHTML).join('');
+  return '<div class="'+listCardCls()+' eco-table-page" data-page="'+(pi+1)+'"><div class="ltitle">\u9152\u5E97\u7528\u54C1\u914D\u7F6E\u8868\uFF08\u7ECF\u6D4E\u578B\uFF09</div>'
+    +'<div class="lsub">\u7AD9\u5185\u7C7B\u76EE\u5206\u533A \u00B7 \u6BCF\u4E2A\u4E09\u7EA7\u7C7B\u76EE\u53D6\u6700\u4F4E\u4EF7\u5546\u54C1\uFF08\u4EF7\u683C\u53EF\u9690\u85CF\uFF09 \u00B7 '+stats.selected+' \u9879 \u00B7 '+(LIST_SIZE==='s34'?'\u5C0F\u7EA2\u4E66 3:4':'A4 \u7AD6\u7248')+'</div>'
+    +'<table class="eco-matrix"><colgroup><col><col span="7"></colgroup><tbody>'+body+'</tbody></table>'
+    +'<div class="lfoot"><span>\u6570\u636E\u6765\u6E90\uFF1A\u5F53\u524D\u5546\u54C1\u5E93 \u00B7 \u5DF2\u6392\u9664\u5BC4\u6837\u3001\u8BD5\u7528\u3001\u8865\u5DEE\u7B49\u4EA4\u6613\u9879 \u00B7 '+stats.emptyCategories+' \u4E2A\u65E0\u5408\u683C\u5546\u54C1\u7684\u4E09\u7EA7\u7C7B\u76EE\u672A\u5217</span><span>\u7B2C '+(pi+1)+' / '+total+' \u9875</span></div></div>';
+}
+function economyTableCards(){
+  var model=economyTableData(), box=document.getElementById('cardBox');
+  if(!model.groups.length) return '<div class="'+listPagesCls()+' eco-table-pages"><div class="'+listCardCls()+' eco-table-page"><div class="ltitle">\u9152\u5E97\u7528\u54C1\u914D\u7F6E\u8868\uFF08\u7ECF\u6D4E\u578B\uFF09</div><div class="lsub">\u5F53\u524D\u5546\u54C1\u5E93\u4E2D\u6CA1\u6709\u7B26\u5408\u7B5B\u9009\u89C4\u5219\u7684\u5546\u54C1\u3002</div></div></div>';
+  var prevHidden=box.hidden; box.hidden=false;
+  var probe=document.createElement('div'); probe.className=listPagesCls()+' eco-table-pages '+listCardCls()+' eco-table-page';
+  probe.style.cssText='position:absolute;left:-20000px;top:0;visibility:hidden';
+  probe.innerHTML='<div class="ltitle">\u9152\u5E97\u7528\u54C1\u914D\u7F6E\u8868\uFF08\u7ECF\u6D4E\u578B\uFF09</div><div class="lsub">x</div><table class="eco-matrix"><colgroup><col><col span="7"></colgroup><tbody></tbody></table><div class="lfoot">x</div>';
+  box.appendChild(probe);
+  var table=probe.querySelector('.eco-matrix'),tbody=table.querySelector('tbody'),bodyAvail=probe.clientHeight-table.offsetTop-48;
+  var blocks=[],allRows=[];
+  model.groups.forEach(function(group){
+    var section={type:'section',name:group.name};
+    blocks.push({name:group.name,section:section,rows:group.rows}); allRows.push(section);
+    group.rows.forEach(function(row){allRows.push(row);});
+  });
+  tbody.innerHTML=allRows.map(economyTableRowHTML).join('');
+  var heights=Array.prototype.map.call(tbody.querySelectorAll('tr'),function(tr){return Math.round(tr.getBoundingClientRect().height)||42;});
+  var heightIndex=0;
+  blocks.forEach(function(block){
+    block.section._height=heights[heightIndex++]||36;
+    block.rows.forEach(function(row){row._height=heights[heightIndex++]||42;});
+  });
+  probe.parentNode&&probe.parentNode.removeChild(probe); box.hidden=prevHidden;
+  var pages=[],current=[],used=0;
+  function flush(){if(current.length){pages.push(current);current=[];used=0;}}
+  blocks.forEach(function(block){
+    var first=block.rows[0], needed=block.section._height+(first?first._height:0);
+    if(used+needed>bodyAvail&&current.length) flush();
+    current.push(block.section); used+=block.section._height;
+    block.rows.forEach(function(row){
+      if(used+row._height>bodyAvail&&current.length){
+        flush(); current.push({type:'section',name:block.name,_height:block.section._height}); used+=block.section._height;
+      }
+      current.push(row); used+=row._height;
+    });
+  });
+  flush();
+  var out='<div class="'+listPagesCls()+' eco-table-pages">';
+  pages.forEach(function(page,i){out+=economyTablePageHTML(page,i,pages.length,model.stats);});
+  return out+'</div>';
+}
+
 function card(items){
   var lp=document.getElementById('listPanel');
   var dqp=document.getElementById('detailQuotePanel');
@@ -1602,13 +1709,16 @@ function card(items){
   if(olp) olp.style.display=(tpl==='open-list')?'block':'none';
   var sz=document.getElementById('listSize');
   var tr=document.getElementById('listTplRow');
-  if(sz){ sz.style.display = (tpl==='list'||tpl==='table'||tpl==='quote'||tpl==='quote-detail'||tpl==='open-list') ? 'block' : 'none'; syncListBtns(); }
+  var bpr=document.getElementById('blankPriceRow');
+  if(sz){ sz.style.display = (tpl==='list'||tpl==='table'||tpl==='quote'||tpl==='quote-detail'||tpl==='open-list'||tpl==='eco-table') ? 'block' : 'none'; syncListBtns(); }
+  if(bpr) bpr.style.display=(tpl==='eco-table')?'block':'';
   if(tr) tr.style.display = (tpl==='list') ? 'block' : 'none';
   if(tpl==='list'){
     if(lp) lp.style.display='block';
     listUI(); return listCards();
   }
   if(tpl==='quote-detail'){ if(lp) lp.style.display='none'; detailQuoteUI(); return detailQuoteCards(); }
+  if(tpl==='eco-table'){ if(lp) lp.style.display='none'; return economyTableCards(); }
   if(tpl==='open-list'){ if(lp) lp.style.display='none'; openListUI(); return openListCards(); }
   if(tpl==='quote'){ if(lp) lp.style.display='block'; listUI(); return quoteCard(); }
   if(lp) lp.style.display='none';
@@ -1618,6 +1728,7 @@ function card(items){
 function exportName(){
   if(tpl==='quote-detail') return '携程服务市场报价单明细表';
   if(tpl==='open-list') return '酒店开业配置清单';
+  if(tpl==='eco-table') return '酒店用品配置表_经济型';
   if(tpl==='quote') return '酒店用品报价单';
   if(tpl==='table') return '产品规格明细表';
   if(tpl==='list')  return listDef().name;
